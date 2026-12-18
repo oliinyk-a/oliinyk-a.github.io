@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrii Oliinyk — oliinyk-a</title>
+  <meta name="description" content="Student developer in Germany heading into Fullstack Engineering and Healthcare IT." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between py-3">
+        <a href="#top" class="brand-link d-inline-flex align-items-center gap-2 text-decoration-none">
+          <img src="./assets/logo.svg" alt="oliinyk-a" class="brand-logo" />
+        </a>
+
+        <nav class="d-none d-md-flex align-items-center gap-4">
+          <a href="#focus" class="nav-item-link">Focus</a>
+          <a href="#stack" class="nav-item-link">Stack</a>
+          <a href="#projects" class="nav-item-link">Projects</a>
+          <a href="#contact" class="nav-item-link">Contact</a>
+        </nav>
+
+        <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="nav-cta">
+          Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero (Asymmetric Editorial Layout) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-end g-5">
+          <div class="col-lg-8">
+            <h1 class="hero-title hero-enter">
+              Andrii Oliinyk<span class="accent-dot">.</span>
+            </h1>
+            <p class="hero-lead hero-enter hero-enter-delay">
+              19 y.o. student developer in Germany heading into Fullstack Engineering and Healthcare IT.
+            </p>
+          </div>
+          <div class="col-lg-4 hero-enter hero-enter-delay">
+            <div class="hero-meta">
+              <div class="meta-row">
+                <span class="meta-label">Location</span>
+                <span class="meta-value">Germany / Remote</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Status</span>
+                <span class="meta-value">Open to Praktikum</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Languages</span>
+                <span class="meta-value">RU · UA · DE (B2) · EN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-4 mt-5 hero-enter hero-enter-delay">
+          <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="btn-primary-custom magnetic-btn">
+            Write on Telegram
+          </a>
+          <button type="button" class="btn-text-copy" id="copyHandleBtn" data-copy="@la_andrew">
+            Copy @la_andrew
+          </button>
+          <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Focus / About -->
+    <section id="focus" class="editorial-section reveal">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h2 class="section-heading">Direction</h2>
+          </div>
+          <div class="col-lg-8">
+            <p class="editorial-text">
+              Building a solid foundation in backend and web development with Java, C#, Python, and PHP, while moving toward clinical IT systems — DICOM, PACS, HL7/FHIR, and hospital network infrastructure.
+            </p>
+            <p class="editorial-text-muted mt-3">
+              Outside of code: rock music, guitars, and DDT forever.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Tech Stack (Clean Ledger, no boxes with icons) -->
+    <section id="stack" class="editorial-section reveal">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h2 class="section-heading">Stack</h2>
+          </div>
+          <div class="col-lg-8">
+            <div class="ledger-list">
+              <div class="ledger-row">
+                <span class="ledger-key">Core Languages</span>
+                <span class="ledger-val">C#, Python, PHP, Java</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Web &amp; Databases</span>
+                <span class="ledger-val">Bootstrap, REST API, MySQL, PostgreSQL</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Tools &amp; IDEs</span>
+                <span class="ledger-val">IntelliJ IDEA, VS Code, Visual Studio, Git, GitHub, Postman, draw.io, Photoshop</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Currently Exploring</span>
+                <span class="ledger-val">Spring Boot, DICOM, HL7 / FHIR, Cisco IOS / OSPF, Docker, Linux, System Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Projects (Honest placeholder, no fake stats) -->
+    <section id="projects" class="editorial-section reveal">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h2 class="section-heading">Projects</h2>
+          </div>
+          <div class="col-lg-8">
+            <div class="project-list">
+              <div class="project-row">
+                <div class="project-main">
+                  <span class="project-name">[ЗАПОЛНИТЬ: Название проекта 1]</span>
+                  <p class="project-desc">In development — public repositories and Healthcare IT experiments will be added here.</p>
+                </div>
+                <span class="project-year">2026</span>
+              </div>
+              <div class="project-row">
+                <div class="project-main">
+                  <span class="project-name">[ЗАПОЛНИТЬ: Название проекта 2]</span>
+                  <p class="project-desc">[ЗАПОЛНИТЬ: 1 короткая строка о задаче и стеке]</p>
+                </div>
+                <span class="project-year">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Contact -->
+    <section id="contact" class="editorial-section reveal">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-4">
+            <h2 class="section-heading">Contact</h2>
+          </div>
+          <div class="col-lg-8">
+            <div class="ledger-list">
+              <div class="ledger-row">
+                <span class="ledger-key">Telegram</span>
+                <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="ledger-link">@la_andrew</a>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">GitHub</span>
+                <a href="https://github.com/oliinyk-a" target="_blank" rel="noopener" class="ledger-link">github.com/oliinyk-a</a>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">Email</span>
+                <span class="ledger-val text-muted-custom">[ЗАПОЛНИТЬ: email будет подключён с доменом]</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-key">LinkedIn</span>
+                <span class="ledger-val text-muted-custom">[ЗАПОЛНИТЬ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 py-4">
+      <span class="footer-copy">oliinyk-a &copy; 2026</span>
+      <span class="footer-note">Built in HTML, CSS, JS &amp; Bootstrap 5</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
