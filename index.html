@@ -1,216 +1,935 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrii Oliinyk — oliinyk-a</title>
-  <meta name="description" content="Student developer in Germany heading into Fullstack Engineering and Healthcare IT." />
-  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <title>Андрей Олейник — Разработчик ПО</title>
 
-  <!-- Anti-flash session gate: runs before CSS/layout paints -->
-  <script>
-    (function () {
-      try {
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced || sessionStorage.getItem('intro_seen_v1') === '1') {
-          document.documentElement.classList.add('intro-skip');
-        }
-      } catch (e) {
-        document.documentElement.classList.add('intro-skip');
-      }
-    })();
-  </script>
-
-  <!-- Google Fonts -->
+  <!-- Выразительная шрифтовая пара с полной поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Bootstrap 5 CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --bg-elevated: #f1f1f2;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --line: rgba(24, 24, 27, 0.14);
+      --line-strong: rgba(24, 24, 27, 0.45);
+      --accent: #18181b;
+      --accent-inv: #fafafa;
 
-  <!-- Custom Styles -->
-  <link rel="stylesheet" href="./css/style.css" />
+      --font-display: "Unbounded", system-ui, sans-serif;
+      --font-body: "Onest", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad: clamp(1.25rem, 3.5vw, 3rem);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #18181b;
+      --bg-elevated: #222226;
+      --ink: #fafafa;
+      --ink-muted: #a1a1aa;
+      --line: rgba(250, 250, 250, 0.14);
+      --line-strong: rgba(250, 250, 250, 0.45);
+      --accent: #fafafa;
+      --accent-inv: #18181b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.45s var(--ease-out-expo),
+        color 0.45s var(--ease-out-expo);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Тонкое бумажное зерно для тактильного ощущения постера */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+    }
+
+    /* ===== ХЕДЕР ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem var(--pad);
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg);
+      transition: background-color 0.45s var(--ease-out-expo),
+        border-color 0.45s var(--ease-out-expo);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      transform-origin: left center;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+      transition: transform 0.5s var(--ease-out-expo), filter 0.35s ease;
+    }
+
+    html[data-theme="dark"] .brand-logo {
+      filter: brightness(0) invert(1);
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mode-toggle {
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease,
+        transform 0.3s var(--ease-tactile);
+    }
+
+    .mode-toggle:hover {
+      background-color: var(--accent);
+      color: var(--accent-inv);
+    }
+
+    /* ===== ПЕРВЫЙ ЭКРАН (АСИММЕТРИЧНЫЙ ПОСТЕР) ===== */
+    .hero {
+      position: relative;
+      padding: clamp(2.5rem, 7vw, 5.5rem) var(--pad) clamp(2rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: end;
+      overflow: clip;
+    }
+
+    .hero-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: clamp(1.25rem, 3vw, 2.2rem);
+      color: var(--ink-muted);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 7.2vw, 6.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      will-change: transform;
+    }
+
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .word {
+      display: inline-block;
+      transform: translateY(108%);
+      animation: revealUp 0.95s var(--ease-out-expo) forwards;
+    }
+
+    .hero-title .line:nth-child(2) .word {
+      animation-delay: 0.1s;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-left: clamp(0rem, 2vw, 2rem);
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-logo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.25rem 0;
+      cursor: pointer;
+    }
+
+    .hero-logo {
+      width: clamp(110px, 14vw, 185px);
+      height: auto;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo), filter 0.35s ease;
+      will-change: transform;
+    }
+
+    html[data-theme="dark"] .hero-logo {
+      filter: brightness(0) invert(1);
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+      line-height: 1.55;
+      max-width: 34ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .mag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.35rem;
+      border: 1px solid var(--ink);
+      background: var(--accent);
+      color: var(--accent-inv);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      transition: transform 0.35s var(--ease-tactile), background-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    .mag-btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .mag-btn:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .mag-btn.secondary:hover {
+      background: var(--accent);
+      color: var(--accent-inv);
+    }
+
+    /* ===== ОБЩИЕ СЕКЦИИ ===== */
+    .section {
+      padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .section-label {
+      position: sticky;
+      top: 5.2rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* ===== ПРОЕКТЫ (ТАКТИЛЬНЫЙ СПИСОК-ИНДЕКС) ===== */
+    .project-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .project-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+      gap: 1rem 1.75rem;
+      align-items: baseline;
+      padding: 1.65rem 0.5rem;
+      border-bottom: 1px solid var(--line);
+      transition: padding-left 0.4s var(--ease-out-expo),
+        background-color 0.35s ease;
+    }
+
+    .project-row:hover {
+      padding-left: 1.25rem;
+      background-color: var(--bg-elevated);
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .project-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 52ch;
+    }
+
+    .project-result {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .project-arrow {
+      display: inline-block;
+      margin-left: 0.4rem;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .project-row:hover .project-arrow {
+      transform: translate(4px, -4px);
+    }
+
+    /* ===== СТЕК И ОПЫТ ===== */
+    .stack-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .stack-group h3 {
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .stack-group ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 1rem;
+    }
+
+    /* ===== ФАКТ / РЕПЛИКА ===== */
+    .note-box {
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      border-left: 2px solid var(--ink);
+      background-color: var(--bg-elevated);
+      max-width: 68ch;
+    }
+
+    .note-quote {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    /* ===== КОНТАКТЫ И ФУТЕР ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .contact-cell {
+      padding: 1.65rem;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-cell:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .contact-val {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.7vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      padding: 1.5rem var(--pad);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--ink-muted);
+    }
+
+    /* ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out-expo),
+        transform 0.75s var(--ease-out-expo);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes revealUp {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 1.75rem;
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-label {
+        position: static;
+      }
+
+      .project-row {
+        grid-template-columns: 2.5rem 1fr;
+        gap: 0.45rem 1rem;
+      }
+
+      .project-desc,
+      .project-result {
+        grid-column: 2;
+        text-align: left;
+      }
+
+      .stack-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-meta {
+        display: none;
+      }
+
+      .stack-columns,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: clamp(2.1rem, 11vw, 3.3rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-title .word,
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- One-time session intro overlay -->
-  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Intro">
-    <button type="button" id="skipIntroBtn" class="intro-skip-btn" aria-label="Skip intro">
-      Skip · Esc
-    </button>
-    <div class="intro-mark-wrap">
-      <img src="./assets/logo.svg" alt="oliinyk-a" class="intro-logo" />
+  <header class="topbar">
+    <a href="#top" class="brand" aria-label="Наверх">
+      <img src="assets/logo.svg" alt="Логотип oliinyk-a" class="brand-logo" />
+    </a>
+
+    <div class="topbar-meta mono">
+      <span>Wiesau, DE</span>
+      <span id="live-clock" aria-live="polite">--:--:-- CET</span>
     </div>
-  </div>
 
-  <!-- Header -->
-  <header class="site-header sticky-top">
-    <div class="container">
-      <div class="d-flex align-items-center justify-content-between py-3">
-        <a href="#top" class="brand-link d-inline-flex align-items-center text-decoration-none">
-          <img src="./assets/logo.svg" alt="oliinyk-a" class="brand-logo" />
-        </a>
-
-        <nav class="d-none d-md-flex align-items-center gap-4">
-          <a href="#focus" class="nav-link-item">Focus</a>
-          <a href="#stack" class="nav-link-item">Stack</a>
-          <a href="#contact" class="nav-link-item">Contact</a>
-        </nav>
-
-        <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="nav-action">
-          Telegram
-        </a>
-      </div>
+    <div class="topbar-actions">
+      <a href="#contact" class="mono">Контакты</a>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="mode-toggle mono"
+        aria-label="Переключить тему"
+      >
+        Бумага / Графит
+      </button>
     </div>
   </header>
 
-  <main id="top" class="page-content">
-
-    <!-- Editorial Hero -->
-    <section class="hero-band">
-      <div class="container">
-        <div class="row align-items-end g-5">
-          <div class="col-lg-8">
-            <h1 class="hero-title post-intro-enter">
-              Andrii Oliinyk<span class="accent-period">.</span>
-            </h1>
-            <p class="hero-lead post-intro-enter post-intro-delay">
-              19 y.o. student developer in Germany heading into Fullstack Engineering and Healthcare IT.
-            </p>
-          </div>
-          <div class="col-lg-4 post-intro-enter post-intro-delay">
-            <dl class="hero-facts m-0">
-              <div class="fact-line">
-                <dt>Location</dt>
-                <dd>Germany / Remote</dd>
-              </div>
-              <div class="fact-line">
-                <dt>Format</dt>
-                <dd>Praktikum / Internships</dd>
-              </div>
-              <div class="fact-line">
-                <dt>Languages</dt>
-                <dd>RU · UA · DE (B2) · EN</dd>
-              </div>
-            </dl>
-          </div>
+  <main id="top">
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="hero" id="hero">
+      <div>
+        <div class="hero-kicker mono">
+          <span>Fachinformatiker (AE)</span>
+          <span>•</span>
+          <span>BSZ Wiesau / BFI11A</span>
+          <span>•</span>
+          <span>Выпуск 2028</span>
         </div>
 
-        <div class="d-flex flex-wrap align-items-center gap-4 mt-5 post-intro-enter post-intro-delay">
-          <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="btn-accent magnetic-btn">
-            Message on Telegram
-          </a>
-          <button type="button" class="btn-copy" id="copyTelegramBtn" data-copy="@la_andrew">
-            Copy @la_andrew
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span class="word">Андрей</span></span>
+          <span class="line"><span class="word">Олейник</span></span>
+        </h1>
+      </div>
+
+      <aside class="hero-aside">
+        <div
+          class="hero-logo-stage"
+          id="logo-stage"
+          title="Нажми, чтобы сменить полярность"
+          role="button"
+          tabindex="0"
+          aria-label="Интерактивный логотип — нажми, чтобы переключить светлую и тёмную тему"
+        >
+          <img
+            src="assets/logo.svg"
+            alt="Логотип Андрей Олейник"
+            class="hero-logo"
+            id="hero-logo"
+          />
+        </div>
+
+        <p class="hero-lead">
+          Учусь на разработчика ПО в Баварии. Пишу прикладные инструменты на
+          Java, C# и чистом JavaScript — без лишней магии и тяжёлых обёрток,
+          чтобы код читался глазами и работал быстро.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#projects" class="mag-btn" data-magnetic>Проекты</a>
+          <a href="#contact" class="mag-btn secondary" data-magnetic>Написать</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+    <section class="section" id="projects">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="mono">01 / Проекты</span>
+          <span class="muted">Учебные и личные сборки</span>
+        </div>
+
+        <div class="project-list">
+          <article class="project-row reveal">
+            <span class="project-num">01</span>
+            <h2 class="project-name">CampusInventory</h2>
+            <p class="project-desc">
+              REST API на Java 21, Spring Boot и Maven для учёта IT-оборудования.
+              Проектировал эндпоинты, валидацию и понятную обработку 404.
+            </p>
+            <div class="project-result">
+              Java 21 / Spring<span class="project-arrow">↗</span>
+            </div>
+          </article>
+
+          <article class="project-row reveal">
+            <span class="project-num">02</span>
+            <h2 class="project-name">Klipper</h2>
+            <p class="project-desc">
+              Десктопный инструмент для нарезки видео: пакетные очереди по ссылкам,
+              режимы кадрирования (fit-blur, crop-manual, smart-crop), разбивка
+              эпизодов и перевод субтитров.
+            </p>
+            <div class="project-result">
+              Desktop / Python<span class="project-arrow">↗</span>
+            </div>
+          </article>
+
+          <article class="project-row reveal">
+            <span class="project-num">03</span>
+            <h2 class="project-name">Vital Signs Calculator</h2>
+            <p class="project-desc">
+              Одностраничный калькулятор витальных показателей на чистом JS:
+              считает шоковый индекс и среднее артериальное давление с цветовой
+              индикацией статуса.
+            </p>
+            <div class="project-result">
+              HTML / CSS / JS<span class="project-arrow">↗</span>
+            </div>
+          </article>
+
+          <article class="project-row reveal">
+            <span class="project-num">04</span>
+            <h2 class="project-name">Mandantendatengenerator</h2>
+            <p class="project-desc">
+              Консольная утилита на C# для BSZ Wiesau: парсит CSV с именами и
+              почтовыми индексами и собирает синтетические наборы клиентов.
+            </p>
+            <div class="project-result">
+              C# / CSV<span class="project-arrow">↗</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТЕК -->
+    <section class="section" id="stack">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="mono">02 / Стек</span>
+          <span class="muted">То, с чем работаю руками</span>
+        </div>
+
+        <div class="stack-columns">
+          <div class="stack-group reveal">
+            <h3>Бэкенд и логика</h3>
+            <ul>
+              <li>Java 21 (ООП, generics, Spring Boot, Maven)</li>
+              <li>C# (.NET консольные утилиты)</li>
+              <li>Python (автоматизация и скрипты)</li>
+              <li>SQL, PL/SQL, ER-схемы</li>
+            </ul>
+          </div>
+
+          <div class="stack-group reveal">
+            <h3>Веб и интерфейс</h3>
+            <ul>
+              <li>HTML5, CSS3, Bootstrap 5</li>
+              <li>Vanilla JavaScript</li>
+              <li>Чистая вёрстка без шаблонного шума</li>
+              <li>Графика и вёрстка в Photoshop</li>
+            </ul>
+          </div>
+
+          <div class="stack-group reveal">
+            <h3>Среда и сети</h3>
+            <ul>
+              <li>Git, Git Bash, GitHub Pages</li>
+              <li>IntelliJ IDEA, VS Code, Obsidian</li>
+              <li>Cisco IOS (маршрутизация), SAP SD</li>
+              <li>Self-hosted утилиты и rclone</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛИЧНАЯ ДЕТАЛЬ -->
+    <section class="section" id="about">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="mono">03 / Деталь</span>
+          <span class="muted">Коротко о подходе</span>
+        </div>
+
+        <div class="note-box reveal">
+          <p class="note-quote">
+            Предпочитаю простой цикл <code>for-each</code> нагромождению стримов,
+            если от этого код становится понятнее. А вне учёбы мне близки экстренная
+            медицина, триаж и живой рок.
+          </p>
+          <span class="mono muted">
+            Сейчас учусь в Wiesau, родом из Днепра • Ищу 6-месячную практику в Баварии на стыке IT и медицины
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="section" id="contact">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="mono">04 / Связь</span>
+          <span class="muted">Отвечаю без автоответчиков</span>
+        </div>
+
+        <div class="contact-grid">
+          <button
+            type="button"
+            class="contact-cell reveal"
+            data-copy="andrii@oliinyk.dev"
+            style="text-align: left"
+          >
+            <span class="mono muted">
+              Email (клик — копировать)
+              <span class="copy-feedback" aria-hidden="true">Скопировано</span>
+            </span>
+            <span class="contact-val">andrii@oliinyk.dev</span>
           </button>
-          <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
 
-    <hr class="hairline" />
+          <a
+            href="https://github.com/oliinyk-a"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-cell reveal"
+          >
+            <span class="mono muted">GitHub</span>
+            <span class="contact-val">github.com/oliinyk-a ↗</span>
+          </a>
 
-    <!-- Short Introduction -->
-    <section id="focus" class="band reveal">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <h2 class="band-label">Introduction</h2>
-          </div>
-          <div class="col-lg-8">
-            <p class="lead-copy">
-              Backend and web development foundations paired with a practical focus on clinical IT: DICOM, PACS, HL7/FHIR, and hospital network infrastructure.
-            </p>
-            <p class="secondary-copy mt-3">
-              Rock music, guitars, and DDT forever.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <a
+            href="https://t.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-cell reveal"
+          >
+            <span class="mono muted">Telegram</span>
+            <span class="contact-val">Написать в Telegram ↗</span>
+          </a>
 
-    <hr class="hairline" />
-
-    <!-- Key Skills / Directions (Ledger without icon boxes) -->
-    <section id="stack" class="band reveal">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <h2 class="band-label">Skills &amp; Focus</h2>
-          </div>
-          <div class="col-lg-8">
-            <dl class="ledger m-0">
-              <div class="ledger-line">
-                <dt>Languages</dt>
-                <dd>C#, Python, PHP, Java</dd>
-              </div>
-              <div class="ledger-line">
-                <dt>Web &amp; Data</dt>
-                <dd>Bootstrap 5, REST API, MySQL, PostgreSQL</dd>
-              </div>
-              <div class="ledger-line">
-                <dt>Tools &amp; IDEs</dt>
-                <dd>IntelliJ IDEA, VS Code, Visual Studio, Git, GitHub, Postman, draw.io, Photoshop</dd>
-              </div>
-              <div class="ledger-line">
-                <dt>Active Study</dt>
-                <dd>Spring Boot, DICOM, HL7 / FHIR, Cisco IOS / OSPF, Docker, Linux, System Design</dd>
-              </div>
-            </dl>
+          <div class="contact-cell reveal">
+            <span class="mono muted">Локация</span>
+            <span class="contact-val">Wiesau, Bavaria, DE</span>
           </div>
         </div>
       </div>
     </section>
-
-    <hr class="hairline" />
-
-    <!-- Contacts -->
-    <section id="contact" class="band reveal">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <h2 class="band-label">Contacts</h2>
-          </div>
-          <div class="col-lg-8">
-            <dl class="ledger m-0">
-              <div class="ledger-line">
-                <dt>Telegram</dt>
-                <dd>
-                  <a href="https://t.me/la_andrew" target="_blank" rel="noopener" class="inline-link">@la_andrew</a>
-                  <button type="button" class="inline-copy" data-copy="@la_andrew">copy</button>
-                </dd>
-              </div>
-              <div class="ledger-line">
-                <dt>GitHub</dt>
-                <dd>
-                  <a href="https://github.com/oliinyk-a" target="_blank" rel="noopener" class="inline-link">github.com/oliinyk-a</a>
-                </dd>
-              </div>
-              <div class="ledger-line">
-                <dt>Email</dt>
-                <dd class="placeholder-val">[ЗАПОЛНИТЬ]</dd>
-              </div>
-              <div class="ledger-line">
-                <dt>LinkedIn</dt>
-                <dd class="placeholder-val">[ЗАПОЛНИТЬ]</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 py-4">
-      <span class="footer-mark">oliinyk-a</span>
-      <span class="footer-meta">HTML5 · CSS3 · Vanilla JS · Bootstrap 5</span>
-    </div>
+  <footer class="footer mono">
+    <span>© 2026 Андрей Олейник</span>
+    <span>HTML5 / CSS3 / Vanilla JS — без сборщиков</span>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="./js/main.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const logoStage = document.getElementById("logo-stage");
+      const heroLogo = document.getElementById("hero-logo");
+      const hero = document.getElementById("hero");
+      const clockEl = document.getElementById("live-clock");
+
+      // Переключение темы (Бумага / Графит)
+      const toggleTheme = () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+      };
+
+      themeToggle.addEventListener("click", toggleTheme);
+      logoStage.addEventListener("click", toggleTheme);
+      logoStage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleTheme();
+        }
+      });
+
+      // Живые часы часового пояса Wiesau (Europe/Berlin)
+      const updateClock = () => {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat("ru-RU", {
+          timeZone: "Europe/Berlin",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(now);
+        clockEl.textContent = `${formatted} CET`;
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Лёгкий параллакс логотипа на первом экране (уважает reduced-motion)
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+        let rafId = null;
+        let targetX = 0;
+        let targetY = 0;
+
+        hero.addEventListener("pointermove", (e) => {
+          const rect = hero.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          targetX = nx * 18;
+          targetY = ny * 14;
+
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              heroLogo.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) rotate(${targetX * 0.25}deg)`;
+              rafId = null;
+            });
+          }
+        });
+
+        hero.addEventListener("pointerleave", () => {
+          heroLogo.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+        });
+
+        // Магнитные кнопки
+        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+          btn.addEventListener("pointermove", (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - r.left - r.width / 2) * 0.2;
+            const dy = (e.clientY - r.top - r.height / 2) * 0.2;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener("pointerleave", () => {
+            btn.style.transform = "translate3d(0, 0, 0)";
+          });
+        });
+      }
+
+      // Копирование email в 1 клик
+      document.querySelectorAll("[data-copy]").forEach((el) => {
+        el.addEventListener("click", async () => {
+          const text = el.getAttribute("data-copy");
+          const feedback = el.querySelector(".copy-feedback");
+          try {
+            await navigator.clipboard.writeText(text);
+            if (feedback) {
+              feedback.classList.add("show");
+              setTimeout(() => feedback.classList.remove("show"), 1800);
+            }
+          } catch {
+            // тихий фолбэк, если буфер обмена заблокирован браузером
+          }
+        });
+      });
+
+      // Плавное появление блоков при скролле
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach((node) => observer.observe(node));
+      } else {
+        reveals.forEach((node) => node.classList.add("in-view"));
+      }
+    })();
+  </script>
 </body>
 </html>
