@@ -1,935 +1,186 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Андрей Олейник — Разработчик ПО</title>
-
-  <!-- Выразительная шрифтовая пара с полной поддержкой кириллицы -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&family=Unbounded:wght@400;600;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --bg: #fafafa;
-      --bg-elevated: #f1f1f2;
-      --ink: #18181b;
-      --ink-muted: #52525b;
-      --line: rgba(24, 24, 27, 0.14);
-      --line-strong: rgba(24, 24, 27, 0.45);
-      --accent: #18181b;
-      --accent-inv: #fafafa;
-
-      --font-display: "Unbounded", system-ui, sans-serif;
-      --font-body: "Onest", system-ui, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
-      --pad: clamp(1.25rem, 3.5vw, 3rem);
-    }
-
-    html[data-theme="dark"] {
-      --bg: #18181b;
-      --bg-elevated: #222226;
-      --ink: #fafafa;
-      --ink-muted: #a1a1aa;
-      --line: rgba(250, 250, 250, 0.14);
-      --line-strong: rgba(250, 250, 250, 0.45);
-      --accent: #fafafa;
-      --accent-inv: #18181b;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      transition: background-color 0.45s var(--ease-out-expo),
-        color 0.45s var(--ease-out-expo);
-    }
-
-    body {
-      margin: 0;
-      min-height: 100svh;
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
-
-    /* Тонкое бумажное зерно для тактильного ощущения постера */
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-
-    .muted {
-      color: var(--ink-muted);
-    }
-
-    /* ===== ХЕДЕР ===== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.9rem var(--pad);
-      border-bottom: 1px solid var(--line);
-      background-color: var(--bg);
-      transition: background-color 0.45s var(--ease-out-expo),
-        border-color 0.45s var(--ease-out-expo);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-      transform-origin: left center;
-    }
-
-    .brand-logo {
-      height: 30px;
-      width: auto;
-      display: block;
-      transition: transform 0.5s var(--ease-out-expo), filter 0.35s ease;
-    }
-
-    html[data-theme="dark"] .brand-logo {
-      filter: brightness(0) invert(1);
-    }
-
-    .brand:hover .brand-logo {
-      transform: scale(1.06) rotate(-2deg);
-    }
-
-    .topbar-meta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      color: var(--ink-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .mode-toggle {
-      padding: 0.4rem 0.75rem;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      transition: background-color 0.25s ease, color 0.25s ease,
-        transform 0.3s var(--ease-tactile);
-    }
-
-    .mode-toggle:hover {
-      background-color: var(--accent);
-      color: var(--accent-inv);
-    }
-
-    /* ===== ПЕРВЫЙ ЭКРАН (АСИММЕТРИЧНЫЙ ПОСТЕР) ===== */
-    .hero {
-      position: relative;
-      padding: clamp(2.5rem, 7vw, 5.5rem) var(--pad) clamp(2rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: end;
-      overflow: clip;
-    }
-
-    .hero-kicker {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      margin-bottom: clamp(1.25rem, 3vw, 2.2rem);
-      color: var(--ink-muted);
-    }
-
-    .hero-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2.35rem, 7.2vw, 6.4rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      will-change: transform;
-    }
-
-    .hero-title .line {
-      display: block;
-      overflow: hidden;
-    }
-
-    .hero-title .word {
-      display: inline-block;
-      transform: translateY(108%);
-      animation: revealUp 0.95s var(--ease-out-expo) forwards;
-    }
-
-    .hero-title .line:nth-child(2) .word {
-      animation-delay: 0.1s;
-    }
-
-    .hero-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      padding-left: clamp(0rem, 2vw, 2rem);
-      border-left: 1px solid var(--line);
-    }
-
-    .hero-logo-stage {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 1.25rem 0;
-      cursor: pointer;
-    }
-
-    .hero-logo {
-      width: clamp(110px, 14vw, 185px);
-      height: auto;
-      display: block;
-      transition: transform 0.6s var(--ease-out-expo), filter 0.35s ease;
-      will-change: transform;
-    }
-
-    html[data-theme="dark"] .hero-logo {
-      filter: brightness(0) invert(1);
-    }
-
-    .hero-lead {
-      margin: 0;
-      font-size: clamp(1.02rem, 1.4vw, 1.2rem);
-      line-height: 1.55;
-      max-width: 34ch;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    .mag-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.35rem;
-      border: 1px solid var(--ink);
-      background: var(--accent);
-      color: var(--accent-inv);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      transition: transform 0.35s var(--ease-tactile), background-color 0.25s ease,
-        color 0.25s ease;
-    }
-
-    .mag-btn.secondary {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .mag-btn:hover {
-      background: transparent;
-      color: var(--ink);
-    }
-
-    .mag-btn.secondary:hover {
-      background: var(--accent);
-      color: var(--accent-inv);
-    }
-
-    /* ===== ОБЩИЕ СЕКЦИИ ===== */
-    .section {
-      padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(160px, 0.32fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3.5rem);
-      align-items: start;
-    }
-
-    .section-label {
-      position: sticky;
-      top: 5.2rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    /* ===== ПРОЕКТЫ (ТАКТИЛЬНЫЙ СПИСОК-ИНДЕКС) ===== */
-    .project-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .project-row {
-      position: relative;
-      display: grid;
-      grid-template-columns: 3.5rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
-      gap: 1rem 1.75rem;
-      align-items: baseline;
-      padding: 1.65rem 0.5rem;
-      border-bottom: 1px solid var(--line);
-      transition: padding-left 0.4s var(--ease-out-expo),
-        background-color 0.35s ease;
-    }
-
-    .project-row:hover {
-      padding-left: 1.25rem;
-      background-color: var(--bg-elevated);
-    }
-
-    .project-num {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    .project-name {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(1.15rem, 2.2vw, 1.7rem);
-      letter-spacing: -0.02em;
-    }
-
-    .project-desc {
-      margin: 0;
-      color: var(--ink-muted);
-      font-size: 0.98rem;
-      max-width: 52ch;
-    }
-
-    .project-result {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      white-space: nowrap;
-      text-align: right;
-    }
-
-    .project-arrow {
-      display: inline-block;
-      margin-left: 0.4rem;
-      transition: transform 0.35s var(--ease-out-expo);
-    }
-
-    .project-row:hover .project-arrow {
-      transform: translate(4px, -4px);
-    }
-
-    /* ===== СТЕК И ОПЫТ ===== */
-    .stack-columns {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
-    }
-
-    .stack-group h3 {
-      margin: 0 0 0.85rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .stack-group ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: 1rem;
-    }
-
-    /* ===== ФАКТ / РЕПЛИКА ===== */
-    .note-box {
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
-      border-left: 2px solid var(--ink);
-      background-color: var(--bg-elevated);
-      max-width: 68ch;
-    }
-
-    .note-quote {
-      margin: 0 0 0.9rem;
-      font-size: clamp(1.25rem, 2.3vw, 1.85rem);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      font-weight: 400;
-    }
-
-    /* ===== КОНТАКТЫ И ФУТЕР ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-    }
-
-    .contact-cell {
-      padding: 1.65rem;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.2rem;
-      transition: background-color 0.3s ease;
-    }
-
-    .contact-cell:hover {
-      background-color: var(--bg-elevated);
-    }
-
-    .contact-val {
-      font-family: var(--font-display);
-      font-size: clamp(1rem, 1.7vw, 1.35rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      word-break: break-word;
-    }
-
-    .copy-feedback {
-      display: inline-block;
-      margin-left: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .copy-feedback.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .footer {
-      padding: 1.5rem var(--pad);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      color: var(--ink-muted);
-    }
-
-    /* ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s var(--ease-out-expo),
-        transform 0.75s var(--ease-out-expo);
-    }
-
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes revealUp {
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    /* ===== АДАПТИВ ===== */
-    @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-aside {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-        padding-top: 1.75rem;
-      }
-
-      .section-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-label {
-        position: static;
-      }
-
-      .project-row {
-        grid-template-columns: 2.5rem 1fr;
-        gap: 0.45rem 1rem;
-      }
-
-      .project-desc,
-      .project-result {
-        grid-column: 2;
-        text-align: left;
-      }
-
-      .stack-columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .topbar-meta {
-        display: none;
-      }
-
-      .stack-columns,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-title {
-        font-size: clamp(2.1rem, 11vw, 3.3rem);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .hero-title .word,
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="description" content="Andrii Oliinyk builds backend services, web tools and desktop utilities. Software developer based in Bavaria, Germany.">
+  <title>Andrii Oliinyk — Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <a href="#top" class="brand" aria-label="Наверх">
-      <img src="assets/logo.svg" alt="Логотип oliinyk-a" class="brand-logo" />
-    </a>
-
-    <div class="topbar-meta mono">
-      <span>Wiesau, DE</span>
-      <span id="live-clock" aria-live="polite">--:--:-- CET</span>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-content">
+      <svg class="preloader-logo" viewBox="0 0 420 100" role="presentation">
+        <text class="preloader-wordmark" x="210" y="68" text-anchor="middle">
+          <tspan>oliinyk</tspan><tspan class="preloader-accent">-</tspan><tspan class="preloader-accent">a</tspan>
+        </text>
+      </svg>
+      <div class="preloader-progress"><span></span></div>
     </div>
+  </div>
 
-    <div class="topbar-actions">
-      <a href="#contact" class="mono">Контакты</a>
-      <button
-        type="button"
-        id="theme-toggle"
-        class="mode-toggle mono"
-        aria-label="Переключить тему"
-      >
-        Бумага / Графит
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Andrii Oliinyk home">
+        <span class="brand-name">oliinyk<span class="brand-suffix">-a</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+        <span class="theme-symbol" aria-hidden="true">◐</span>
+        <span data-theme-label>Dark mode</span>
       </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
   </header>
 
-  <main id="top">
-    <!-- ПЕРВЫЙ ЭКРАН -->
-    <section class="hero" id="hero">
-      <div>
-        <div class="hero-kicker mono">
-          <span>Fachinformatiker (AE)</span>
-          <span>•</span>
-          <span>BSZ Wiesau / BFI11A</span>
-          <span>•</span>
-          <span>Выпуск 2028</span>
+  <main>
+    <section class="container hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status-badge intro-item"><span class="status-dot" aria-hidden="true"></span> Software Developer · Bavaria, Germany</p>
+        <p class="eyebrow">Andrii Oliinyk</p>
+        <h1 class="intro-item" id="hero-title">Software Developer</h1>
+        <p class="hero-description intro-item">I build backend services, web tools and small desktop utilities. Currently studying Application Development in Bavaria.</p>
+        <div class="hero-actions intro-item">
+          <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
         </div>
-
-        <h1 class="hero-title" id="hero-title">
-          <span class="line"><span class="word">Андрей</span></span>
-          <span class="line"><span class="word">Олейник</span></span>
-        </h1>
       </div>
 
-      <aside class="hero-aside">
-        <div
-          class="hero-logo-stage"
-          id="logo-stage"
-          title="Нажми, чтобы сменить полярность"
-          role="button"
-          tabindex="0"
-          aria-label="Интерактивный логотип — нажми, чтобы переключить светлую и тёмную тему"
-        >
-          <img
-            src="assets/logo.svg"
-            alt="Логотип Андрей Олейник"
-            class="hero-logo"
-            id="hero-logo"
-          />
+      <aside class="profile-window intro-item" aria-label="Developer profile JSON">
+        <div class="window-bar">
+          <div class="window-title"><span class="window-mark" aria-hidden="true">{}</span> profile.json</div>
+          <button class="copy-json" id="copy-json" type="button">Copy JSON</button>
         </div>
-
-        <p class="hero-lead">
-          Учусь на разработчика ПО в Баварии. Пишу прикладные инструменты на
-          Java, C# и чистом JavaScript — без лишней магии и тяжёлых обёрток,
-          чтобы код читался глазами и работал быстро.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#projects" class="mag-btn" data-magnetic>Проекты</a>
-          <a href="#contact" class="mag-btn secondary" data-magnetic>Написать</a>
+        <div class="code-frame" aria-label="Profile details in JSON format">
+          <span class="code-row"><span class="line-number" aria-hidden="true">01</span><span class="code-line"><span class="code-punctuation">{</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">02</span><span class="code-line"><span class="code-key">"name"</span><span class="code-punctuation">:</span> <span class="code-string">"Andrii Oliinyk"</span><span class="code-punctuation">,</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">03</span><span class="code-line"><span class="code-key">"role"</span><span class="code-punctuation">:</span> <span class="code-string">"Software Developer"</span><span class="code-punctuation">,</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">04</span><span class="code-line"><span class="code-key">"location"</span><span class="code-punctuation">:</span> <span class="code-string">"Bavaria, Germany"</span><span class="code-punctuation">,</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">05</span><span class="code-line"><span class="code-key">"focus"</span><span class="code-punctuation">:</span> <span class="code-string">"Backend &amp; Web Tools"</span><span class="code-punctuation">,</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">06</span><span class="code-line"><span class="code-key">"stack"</span><span class="code-punctuation">:</span> <span class="code-bracket">[</span><span class="code-string">"Java"</span><span class="code-punctuation">,</span> <span class="code-string">"Spring Boot"</span><span class="code-punctuation">,</span> <span class="code-string">"SQL"</span><span class="code-punctuation">,</span> <span class="code-string">"JS"</span><span class="code-bracket">]</span></span></span>
+          <span class="code-row"><span class="line-number" aria-hidden="true">07</span><span class="code-line"><span class="code-punctuation">}</span></span></span>
         </div>
+        <div class="window-status">
+          <span><i aria-hidden="true"></i> PROFILE READY</span>
+          <span class="mono">UTF-8&nbsp; · &nbsp;JSON</span>
+        </div>
+        <p class="copy-status" id="copy-json-status" aria-live="polite"></p>
       </aside>
     </section>
 
-    <!-- ПРОЕКТЫ -->
-    <section class="section" id="projects">
-      <div class="section-grid">
-        <div class="section-label reveal">
-          <span class="mono">01 / Проекты</span>
-          <span class="muted">Учебные и личные сборки</span>
+    <section class="section-block" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-index">01 / SELECTED PROJECTS</p>
+          <div class="heading-group">
+            <h2 id="projects-title">Recent work.</h2>
+            <p>Backend APIs and small utilities I’ve built.</p>
+          </div>
         </div>
-
-        <div class="project-list">
-          <article class="project-row reveal">
-            <span class="project-num">01</span>
-            <h2 class="project-name">CampusInventory</h2>
-            <p class="project-desc">
-              REST API на Java 21, Spring Boot и Maven для учёта IT-оборудования.
-              Проектировал эндпоинты, валидацию и понятную обработку 404.
-            </p>
-            <div class="project-result">
-              Java 21 / Spring<span class="project-arrow">↗</span>
-            </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-topline"><span class="project-number">01</span><span class="project-type">BACKEND / API</span></div>
+            <h3>CampusInventory API</h3>
+            <p>REST API for tracking campus equipment, managing records and connecting to a relational database.</p>
+            <div class="tag-list"><span>Java</span><span>Spring Boot</span><span>REST API</span><span>SQL</span></div>
+            <a class="project-link" href="https://github.com/oliinyk-a" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
-          <article class="project-row reveal">
-            <span class="project-num">02</span>
-            <h2 class="project-name">Klipper</h2>
-            <p class="project-desc">
-              Десктопный инструмент для нарезки видео: пакетные очереди по ссылкам,
-              режимы кадрирования (fit-blur, crop-manual, smart-crop), разбивка
-              эпизодов и перевод субтитров.
-            </p>
-            <div class="project-result">
-              Desktop / Python<span class="project-arrow">↗</span>
-            </div>
+          <article class="project-card">
+            <div class="project-topline"><span class="project-number">02</span><span class="project-type">HEALTH / WEB</span></div>
+            <h3>Vital Signs Calculator</h3>
+            <p>Browser-based Shock Index and MAP calculator with immediate, clear status feedback.</p>
+            <div class="tag-list"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
+            <a class="project-link" href="https://github.com/oliinyk-a" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
-          <article class="project-row reveal">
-            <span class="project-num">03</span>
-            <h2 class="project-name">Vital Signs Calculator</h2>
-            <p class="project-desc">
-              Одностраничный калькулятор витальных показателей на чистом JS:
-              считает шоковый индекс и среднее артериальное давление с цветовой
-              индикацией статуса.
-            </p>
-            <div class="project-result">
-              HTML / CSS / JS<span class="project-arrow">↗</span>
-            </div>
+          <article class="project-card">
+            <div class="project-topline"><span class="project-number">03</span><span class="project-type">DATA / WEB</span></div>
+            <h3>Travel Agency DB</h3>
+            <p>Relational database project with an ER model, triggers and a small web interface.</p>
+            <div class="tag-list"><span>PL/SQL</span><span>Python</span><span>Flask</span><span>Bootstrap</span></div>
+            <a class="project-link" href="https://github.com/oliinyk-a" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
-          <article class="project-row reveal">
-            <span class="project-num">04</span>
-            <h2 class="project-name">Mandantendatengenerator</h2>
-            <p class="project-desc">
-              Консольная утилита на C# для BSZ Wiesau: парсит CSV с именами и
-              почтовыми индексами и собирает синтетические наборы клиентов.
-            </p>
-            <div class="project-result">
-              C# / CSV<span class="project-arrow">↗</span>
-            </div>
+          <article class="project-card">
+            <div class="project-topline"><span class="project-number">04</span><span class="project-type">DESKTOP / MEDIA</span></div>
+            <h3>Video Clipping Tool</h3>
+            <p>Desktop utility for batch processing and cutting video into manageable clips.</p>
+            <div class="tag-list"><span>Electron</span><span>JavaScript</span><span>Automation</span></div>
+            <a class="project-link" href="https://github.com/oliinyk-a" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- СТЕК -->
-    <section class="section" id="stack">
-      <div class="section-grid">
-        <div class="section-label reveal">
-          <span class="mono">02 / Стек</span>
-          <span class="muted">То, с чем работаю руками</span>
+    <section class="section-block stack-section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-index">02 / TECH STACK</p>
+          <div class="heading-group">
+            <h2 id="stack-title">Tools I reach for.</h2>
+            <p>Tools I use across backend, data and web projects.</p>
+          </div>
         </div>
-
-        <div class="stack-columns">
-          <div class="stack-group reveal">
-            <h3>Бэкенд и логика</h3>
-            <ul>
-              <li>Java 21 (ООП, generics, Spring Boot, Maven)</li>
-              <li>C# (.NET консольные утилиты)</li>
-              <li>Python (автоматизация и скрипты)</li>
-              <li>SQL, PL/SQL, ER-схемы</li>
-            </ul>
-          </div>
-
-          <div class="stack-group reveal">
-            <h3>Веб и интерфейс</h3>
-            <ul>
-              <li>HTML5, CSS3, Bootstrap 5</li>
-              <li>Vanilla JavaScript</li>
-              <li>Чистая вёрстка без шаблонного шума</li>
-              <li>Графика и вёрстка в Photoshop</li>
-            </ul>
-          </div>
-
-          <div class="stack-group reveal">
-            <h3>Среда и сети</h3>
-            <ul>
-              <li>Git, Git Bash, GitHub Pages</li>
-              <li>IntelliJ IDEA, VS Code, Obsidian</li>
-              <li>Cisco IOS (маршрутизация), SAP SD</li>
-              <li>Self-hosted утилиты и rclone</li>
-            </ul>
-          </div>
+        <div class="stack-grid">
+          <div class="stack-group"><span class="stack-index">A — LANGUAGES</span><h3>Languages</h3><p>Java · C# · JavaScript · SQL · PL/SQL · Python</p></div>
+          <div class="stack-group"><span class="stack-index">B — BACKEND &amp; WEB</span><h3>Backend &amp; Web</h3><p>Spring Boot · REST API · HTML5 · CSS3 · Bootstrap 5 · Flask</p></div>
+          <div class="stack-group"><span class="stack-index">C — TOOLS &amp; WORKFLOW</span><h3>Tools &amp; Workflow</h3><p>Git · GitHub · IntelliJ IDEA · VS Code · Electron</p></div>
+          <div class="stack-group"><span class="stack-index">D — SYSTEMS &amp; BASICS</span><h3>Systems &amp; Basics</h3><p>Cisco IOS (OSPF) · UML / ER Modeling · SAP ERP (SD)</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ЛИЧНАЯ ДЕТАЛЬ -->
-    <section class="section" id="about">
-      <div class="section-grid">
-        <div class="section-label reveal">
-          <span class="mono">03 / Деталь</span>
-          <span class="muted">Коротко о подходе</span>
+    <section class="section-block about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-index">03 / BACKGROUND</p>
+          <div class="heading-group"><h2 id="about-title">About.</h2></div>
         </div>
-
-        <div class="note-box reveal">
-          <p class="note-quote">
-            Предпочитаю простой цикл <code>for-each</code> нагромождению стримов,
-            если от этого код становится понятнее. А вне учёбы мне близки экстренная
-            медицина, триаж и живой рок.
-          </p>
-          <span class="mono muted">
-            Сейчас учусь в Wiesau, родом из Днепра • Ищу 6-месячную практику в Баварии на стыке IT и медицины
-          </span>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Recently, I’ve worked on an equipment API, a video clipping tool and a medical calculator. I prefer code that is easy to follow and change.</p>
+            <p>Outside coding, I’m interested in emergency medicine and live rock.</p>
+          </div>
+          <dl class="facts-list">
+            <div><dt>FIELD</dt><dd>Application Development</dd></div>
+            <div><dt>LOCATION</dt><dd>Bavaria, Germany</dd></div>
+            <div><dt>LANGUAGES</dt><dd>EN · DE · RU · UK</dd></div>
+            <div><dt>GITHUB</dt><dd>github.com/oliinyk-a</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- КОНТАКТЫ -->
-    <section class="section" id="contact">
-      <div class="section-grid">
-        <div class="section-label reveal">
-          <span class="mono">04 / Связь</span>
-          <span class="muted">Отвечаю без автоответчиков</span>
-        </div>
-
-        <div class="contact-grid">
-          <button
-            type="button"
-            class="contact-cell reveal"
-            data-copy="andrii@oliinyk.dev"
-            style="text-align: left"
-          >
-            <span class="mono muted">
-              Email (клик — копировать)
-              <span class="copy-feedback" aria-hidden="true">Скопировано</span>
-            </span>
-            <span class="contact-val">andrii@oliinyk.dev</span>
-          </button>
-
-          <a
-            href="https://github.com/oliinyk-a"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-cell reveal"
-          >
-            <span class="mono muted">GitHub</span>
-            <span class="contact-val">github.com/oliinyk-a ↗</span>
-          </a>
-
-          <a
-            href="https://t.me/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-cell reveal"
-          >
-            <span class="mono muted">Telegram</span>
-            <span class="contact-val">Написать в Telegram ↗</span>
-          </a>
-
-          <div class="contact-cell reveal">
-            <span class="mono muted">Локация</span>
-            <span class="contact-val">Wiesau, Bavaria, DE</span>
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-main">
+          <div>
+            <p class="section-index">04 / CONTACT</p>
+            <h2>Get in touch.</h2>
+            <p class="footer-intro">For project questions, email is best. You can also find me on GitHub.</p>
+          </div>
+          <div class="contact-panel">
+            <span class="contact-label">EMAIL / DIRECT</span>
+            <a class="email-address" id="email-address" href="mailto:andrii01oliinyk@gmail.com" data-email="andrii01oliinyk@gmail.com">andrii01oliinyk@gmail.com</a>
+            <button class="copy-email" id="copy-email" type="button">Copy email <span aria-hidden="true">↗</span></button>
+            <p class="copy-status" id="copy-email-status" aria-live="polite"></p>
+            <div class="social-links">
+              <a href="https://github.com/oliinyk-a" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
           </div>
         </div>
+        <div class="footer-bottom"><span>© <span id="current-year">2026</span> oliinyk-a</span><a href="#top">Back to top ↑</a></div>
       </div>
-    </section>
+    </footer>
   </main>
-
-  <footer class="footer mono">
-    <span>© 2026 Андрей Олейник</span>
-    <span>HTML5 / CSS3 / Vanilla JS — без сборщиков</span>
-  </footer>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const themeToggle = document.getElementById("theme-toggle");
-      const logoStage = document.getElementById("logo-stage");
-      const heroLogo = document.getElementById("hero-logo");
-      const hero = document.getElementById("hero");
-      const clockEl = document.getElementById("live-clock");
-
-      // Переключение темы (Бумага / Графит)
-      const toggleTheme = () => {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-      };
-
-      themeToggle.addEventListener("click", toggleTheme);
-      logoStage.addEventListener("click", toggleTheme);
-      logoStage.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleTheme();
-        }
-      });
-
-      // Живые часы часового пояса Wiesau (Europe/Berlin)
-      const updateClock = () => {
-        const now = new Date();
-        const formatted = new Intl.DateTimeFormat("ru-RU", {
-          timeZone: "Europe/Berlin",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }).format(now);
-        clockEl.textContent = `${formatted} CET`;
-      };
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      // Лёгкий параллакс логотипа на первом экране (уважает reduced-motion)
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-        let rafId = null;
-        let targetX = 0;
-        let targetY = 0;
-
-        hero.addEventListener("pointermove", (e) => {
-          const rect = hero.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          targetX = nx * 18;
-          targetY = ny * 14;
-
-          if (!rafId) {
-            rafId = requestAnimationFrame(() => {
-              heroLogo.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) rotate(${targetX * 0.25}deg)`;
-              rafId = null;
-            });
-          }
-        });
-
-        hero.addEventListener("pointerleave", () => {
-          heroLogo.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
-        });
-
-        // Магнитные кнопки
-        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-          btn.addEventListener("pointermove", (e) => {
-            const r = btn.getBoundingClientRect();
-            const dx = (e.clientX - r.left - r.width / 2) * 0.2;
-            const dy = (e.clientY - r.top - r.height / 2) * 0.2;
-            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-          });
-          btn.addEventListener("pointerleave", () => {
-            btn.style.transform = "translate3d(0, 0, 0)";
-          });
-        });
-      }
-
-      // Копирование email в 1 клик
-      document.querySelectorAll("[data-copy]").forEach((el) => {
-        el.addEventListener("click", async () => {
-          const text = el.getAttribute("data-copy");
-          const feedback = el.querySelector(".copy-feedback");
-          try {
-            await navigator.clipboard.writeText(text);
-            if (feedback) {
-              feedback.classList.add("show");
-              setTimeout(() => feedback.classList.remove("show"), 1800);
-            }
-          } catch {
-            // тихий фолбэк, если буфер обмена заблокирован браузером
-          }
-        });
-      });
-
-      // Плавное появление блоков при скролле
-      const reveals = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window && !reducedMotion) {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in-view");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        reveals.forEach((node) => observer.observe(node));
-      } else {
-        reveals.forEach((node) => node.classList.add("in-view"));
-      }
-    })();
-  </script>
 </body>
 </html>
