@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#09090B" stroke="#7C3AED" stroke-width="2.5" />
+  <text x="32" y="40" text-anchor="middle" font-family="&#39;IBM Plex Mono&#39;, &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, monospace" font-size="23" font-weight="700" letter-spacing="-0.06em">
+    <tspan fill="#FAFAFA">o</tspan><tspan fill="#A78BFA">-a</tspan>
+  </text>
+</svg>
